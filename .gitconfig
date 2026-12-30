@@ -1,14 +1,18 @@
-[user]
-	name = khanguslee
-	email = khanguslee@gmail.com
+# user.name and user.email are added by install.sh
 [alias]
 	st = status
 	co = checkout
-	adog = log --all --decorate --oneline --graph
 	cm = commit
+	adog = log --all --decorate --oneline --graph
 	please = push --force-with-lease
 [filter "lfs"]
 	clean = git-lfs clean -- %f
 	smudge = git-lfs smudge -- %f
 	process = git-lfs filter-process
 	required = true
+[credential "https://github.com"]
+	helper =
+	helper = !gh auth git-credential
+[credential "https://gist.github.com"]
+	helper =
+	helper = !gh auth git-credential
