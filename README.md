@@ -19,7 +19,7 @@ Sets up a new Apple Silicon MacBook.
    ./install.sh
    ```
 
-The script can be run again if something fails. `./install.sh configs` only copies the config files.
+The script can be run again if something fails. Homebrew output is saved to `~/dotfiles-brew-<timestamp>.log`. `./install.sh configs` only copies the config files.
 
 Optional apps are commented out at the bottom of the `Brewfile`.
 

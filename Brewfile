@@ -58,7 +58,8 @@ brew "yq"
 # Apps
 cask "1password"
 cask "1password-cli"
-cask "ardia"
+# From the vendor's own tap, as ardia.dev recommends
+cask "ardia-browser/tap/ardia", trusted: true
 cask "bruno"
 cask "claude"
 cask "claude-code"
