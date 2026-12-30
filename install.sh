@@ -6,6 +6,7 @@
 cd "$(dirname "$0")" || exit 1
 
 STAMP=$(date +%Y%m%d-%H%M%S)
+BREW_LOG="$HOME/dotfiles-brew-$STAMP.log"
 FAILED=()
 
 log() { echo "--- $*"; }
@@ -104,8 +105,8 @@ else
   fi
   install_homebrew
   log "Installing Homebrew packages and apps"
-  # --adopt takes over apps that are already in /Applications (e.g. installed by IT)
-  HOMEBREW_CASK_OPTS="--adopt" brew bundle --file=Brewfile || FAILED+=("brew bundle (see output above)")
+  brew bundle --file=Brewfile 2>&1 | tee "$BREW_LOG"
+  [ "${PIPESTATUS[0]}" -eq 0 ] || FAILED+=("brew bundle (see $BREW_LOG)")
   install_oh_my_zsh
   copy_configs
   install_runtimes
